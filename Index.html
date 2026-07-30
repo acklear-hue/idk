@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MulBerry BladeZ | Lawn Care Service</title>
+<style>
+  :root{
+    --forest: #1f3d2b;
+    --forest-deep: #142a1c;
+    --grass-light: #e9f2e1;
+    --mulberry: #6b2545;
+    --mulberry-bright: #9c3564;
+    --cream: #faf7ef;
+    --ink: #1c231d;
+    --stripe-a: #24462f;
+    --stripe-b: #1b3625;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  h1,h2,h3,.display{
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 100;
+    background: rgba(31,61,43,0.97);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  nav{
+    max-width: 1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 24px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    color: var(--grass-light);
+    font-family:'Fraunces', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .logo .blade{
+    width: 22px; height: 22px;
+    display:inline-block;
+  }
+  .navlinks{display:flex; gap: 32px; align-items:center;}
+  .navlinks a{
+    color: rgba(255,255,255,0.82);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  .navlinks a:hover{color:#fff;}
+  .nav-cta{
+    background: var(--mulberry-bright);
+    color: #fff !important;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover{background:#b5416f; transform: translateY(-1px);}
+  .navtoggle{display:none; background:none; border:none; color:#fff; font-size:1.5rem;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    padding: 120px 24px 100px;
+    background:
+      repeating-linear-gradient(
+        100deg,
+        var(--stripe-a) 0px, var(--stripe-a) 90px,
+        var(--stripe-b) 90px, var(--stripe-b) 180px
+      );
+    color: #fff;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(20,42,28,0.15) 0%, rgba(20,42,28,0.85) 100%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width: 1180px; margin: 0 auto;
+    position: relative; z-index: 2;
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 22px;
+    color: var(--grass-light);
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .hero h1 em{
+    font-style: normal;
+    color: var(--mulberry-bright);
+  }
+  .hero p.lede{
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 520px;
+    margin-bottom: 34px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom: 36px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 14px 26px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    border: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{
+    background: var(--mulberry-bright);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(156,53,100,0.35);
+  }
+  .btn-primary:hover{transform: translateY(-2px); box-shadow: 0 12px 28px rgba(156,53,100,0.45);}
+  .btn-ghost{
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .btn-ghost:hover{background: rgba(255,255,255,0.16);}
+
+  .hero-meta{
+    display:flex; gap: 24px; flex-wrap:wrap;
+    font-size: 0.88rem; color: rgba(255,255,255,0.75);
+  }
+  .hero-meta span{display:flex; align-items:center; gap:6px;}
+  .dot-open{width:8px;height:8px;border-radius:50%; background:#8bd17a; display:inline-block;}
+
+  .hero-card{
+    background: rgba(250,247,239,0.97);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  }
+  .hero-card h3{font-size:1.15rem; margin-bottom:4px;}
+  .hero-card .stars{color: var(--mulberry-bright); font-size:1.1rem; margin: 6px 0 14px;}
+  #hero-rating-summary{font-size:0.9rem; color:#555; margin-bottom:18px;}
+  .hero-card .badge-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+  .pill{
+    background: var(--grass-light);
+    color: var(--forest);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .pill.pride{background:#f3e4ee; color:var(--mulberry);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding: 90px 24px;}
+  .section-inner{max-width: 1180px; margin: 0 auto;}
+  .section-head{max-width: 620px; margin-bottom: 50px;}
+  .section-head .kicker{
+    text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem;
+    color: var(--mulberry); font-weight:700; margin-bottom:10px; display:block;
+  }
+  .section-head h2{font-size: clamp(1.8rem, 3.4vw, 2.5rem); color: var(--forest-deep);}
+  .section-head p{color:#565f56; margin-top:14px; font-size:1.05rem;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+  }
+  .service-card{
+    background:#fff;
+    border: 1px solid #e7e2d5;
+    border-radius: 14px;
+    padding: 32px 28px;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .service-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(31,61,43,0.1);
+    border-color: transparent;
+  }
+  .service-icon{
+    width: 50px; height:50px;
+    border-radius: 10px;
+    background: var(--grass-light);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+  }
+  .service-card h3{font-size:1.2rem; color:var(--forest-deep); margin-bottom:10px;}
+  .service-card p{color:#5b6359; font-size:0.95rem;}
+
+  /* ---------- ABOUT / STRIPE DIVIDER ---------- */
+  .stripe-divider{
+    height: 90px;
+    background: repeating-linear-gradient(
+      100deg,
+      var(--stripe-a) 0px, var(--stripe-a) 90px,
+      var(--stripe-b) 90px, var(--stripe-b) 180px
+    );
+  }
+  .about{background: var(--forest); color: #fff;}
+  .about .section-inner{display:grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items:center;}
+  .about h2{color:#fff;}
+  .about .kicker{color: var(--mulberry-bright);}
+  .about p{color: rgba(255,255,255,0.82); margin-top: 16px; font-size: 1.02rem;}
+  .stat-grid{display:grid; grid-template-columns: repeat(2,1fr); gap:24px;}
+  .stat{
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .stat .num{font-family:'Fraunces',serif; font-size:2.2rem; color: var(--grass-light);}
+  .stat .label{font-size:0.85rem; color: rgba(255,255,255,0.7); margin-top:4px;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background: var(--cream);}
+  .reviews-top{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
+    margin-bottom: 40px;
+  }
+  .rating-summary-block{display:flex; align-items:center; gap:20px;}
+  .rating-big{
+    font-family:'Fraunces',serif; font-size: 3.2rem; color: var(--forest-deep); line-height:1;
+  }
+  .rating-side .stars-lg{color: var(--mulberry-bright); font-size:1.3rem; letter-spacing:2px;}
+  .rating-side .count{color:#666; font-size:0.9rem; margin-top:4px;}
+
+  #review-list{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    margin-bottom: 20px;
+  }
+  .review-card{
+    background:#fff;
+    border:1px solid #e7e2d5;
+    border-radius: 14px;
+    padding: 26px;
+    animation: cardIn .5s ease both;
+  }
+  @keyframes cardIn{
+    from{opacity:0; transform: translateY(14px);}
+    to{opacity:1; transform:none;}
+  }
+  .review-card .stars{color: var(--mulberry-bright); letter-spacing:2px; margin-bottom:12px; font-size:0.95rem;}
+  .review-card p.body{color:#454d45; font-size:0.95rem; margin-bottom: 16px;}
+  .review-foot{display:flex; align-items:center; gap:10px;}
+  .avatar{
+    width:36px; height:36px; border-radius:50%;
+    background: var(--forest);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:0.85rem; font-weight:700; font-family:'Fraunces',serif;
+    flex-shrink:0;
+  }
+  .review-foot .who{font-size:0.85rem; font-weight:600; color:var(--forest-deep);}
+  .review-foot .when{font-size:0.78rem; color:#8a8f86;}
+  .empty-state{
+    grid-column: 1/-1;
+    text-align:center; padding: 50px 20px;
+    border: 1px dashed #cfc9b8; border-radius:14px;
+    color:#7a8078;
+  }
+
+  .review-form-wrap{
+    background:#fff; border:1px solid #e7e2d5; border-radius:16px;
+    padding: 36px; margin-top: 16px;
+  }
+  .review-form-wrap h3{color:var(--forest-deep); font-size:1.3rem; margin-bottom:6px;}
+  .review-form-wrap > p{color:#666; font-size:0.92rem; margin-bottom:22px;}
+  .star-picker{display:flex; gap:8px; margin-bottom:22px;}
+  .star-picker button{
+    background:none; border:none; font-size:1.8rem; color:#d9d4c4; transition: color .15s, transform .15s;
+    line-height:1;
+  }
+  .star-picker button.active, .star-picker button:hover{color: var(--mulberry-bright); transform: scale(1.12);}
+  .form-row{display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-bottom:18px;}
+  .form-field{display:flex; flex-direction:column; gap:6px;}
+  .form-field.full{grid-column: 1/-1;}
+  label{font-size:0.85rem; font-weight:600; color: var(--forest-deep);}
+  input, textarea{
+    border:1px solid #d9d4c4; border-radius:8px; padding:12px 14px;
+    font-family:inherit; font-size:0.95rem; background:#fdfcf8;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus, textarea:focus{
+    outline:none; border-color: var(--mulberry-bright);
+    box-shadow: 0 0 0 3px rgba(156,53,100,0.15);
+  }
+  textarea{resize:vertical; min-height:100px;}
+  .submit-row{display:flex; align-items:center; gap:16px;}
+  .toast{
+    display:none; background: var(--grass-light); color: var(--forest-deep);
+    padding: 10px 16px; border-radius:8px; font-size:0.88rem; font-weight:600;
+  }
+  .toast.show{display:inline-flex; align-items:center; gap:8px; animation: cardIn .4s ease;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{
+    background: var(--forest-deep); color:#fff;
+  }
+  .contact .section-inner{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  }
+  .contact h2{color:#fff;}
+  .contact-info{display:flex; flex-direction:column; gap:18px; margin-top:24px;}
+  .contact-info .row{display:flex; align-items:center; gap:14px; color: rgba(255,255,255,0.85);}
+  .contact-info .icon{
+    width:38px; height:38px; border-radius:8px; background: rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .map-card{
+    background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12);
+    border-radius:14px; padding: 30px; align-self:start;
+  }
+  .map-card h3{font-size:1.05rem; margin-bottom:16px; color: var(--grass-light);}
+  .hours-row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:0.9rem; color: rgba(255,255,255,0.8);}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row.today{color:#fff; font-weight:700;}
+
+  footer{
+    background: var(--forest-deep);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 26px 24px; text-align:center;
+    color: rgba(255,255,255,0.55); font-size:0.85rem;
+  }
+
+  @media (max-width: 900px){
+    .navlinks{display:none;}
+    .hero-inner{grid-template-columns:1fr;}
+    .about .section-inner, .contact .section-inner{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    #review-list{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+  }
+  @media (max-width: 560px){
+    .services-grid{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:1fr;}
+    .hero{padding:100px 20px 70px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <svg class="blade" viewBox="0 0 24 24" fill="none"><path d="M12 2C7 6 5 12 6 20c6-2 10-7 11-14 .5-2.5 0-4 0-4-2 1-4 0-5 0Z" fill="#9c3564"/></svg>
+      MulBerry BladeZ
+    </div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+19802984466" class="nav-cta">(980) 298-4466</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot-open"></span> Open Thursdays from 9 AM</span>
+      <h1>Sharp lawns.<br><em>Sharper</em> service.</h1>
+      <p class="lede">MulBerry BladeZ keeps your yard looking cut-fresh all season — reliable crews, honest pricing, and a mow schedule you can set your watch to.</p>
+      <div class="hero-actions">
+        <a href="tel:+19802984466" class="btn btn-primary">Call (980) 298-4466</a>
+        <a href="#reviews" class="btn btn-ghost">See reviews</a>
+      </div>
+      <div class="hero-meta">
+        <span>📍 Local & family-run</span>
+        <span>🌈 LGBTQ+ friendly</span>
+        <span>📸 12 photos</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>MulBerry BladeZ</h3>
+      <div style="color:#666; font-size:0.9rem;">Lawn care service</div>
+      <div class="stars" id="hero-stars">☆☆☆☆☆</div>
+      <div id="hero-rating-summary">No reviews yet — be the first</div>
+      <div class="badge-row">
+        <span class="pill">Closed · Opens 9 AM Thu</span>
+        <span class="pill pride">🌈 LGBTQ+ friendly</span>
+      </div>
+      <a href="#review-form" class="btn btn-primary" style="width:100%; justify-content:center;">Write a review</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="kicker">What we do</span>
+      <h2>Full-service lawn care, done on schedule</h2>
+      <p>From weekly mows to seasonal cleanups, every visit follows the same standard: sharp blades, clean lines, no shortcuts.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌱</div>
+        <h3>Mowing & Edging</h3>
+        <p>Weekly or biweekly visits with crisp edges along every walkway, bed, and driveway.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✂️</div>
+        <h3>Trimming & Shaping</h3>
+        <p>Hedges, shrubs, and small trees kept tidy and shaped to your property's lines.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🍂</div>
+        <h3>Seasonal Cleanup</h3>
+        <p>Leaf removal, mulching, and end-of-season prep so your yard turns over clean.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💧</div>
+        <h3>Fertilization</h3>
+        <p>Season-timed feeding programs that build thicker, greener turf year over year.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪴</div>
+        <h3>Bed Maintenance</h3>
+        <p>Weeding, edging, and fresh mulch to keep planting beds sharp between mows.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚜</div>
+        <h3>New Yard Setup</h3>
+        <p>One-time cleanups for new movers or overgrown properties getting back on track.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<section class="about" id="about">
+  <div class="section-inner">
+    <div>
+      <span class="kicker">Why MulBerry BladeZ</span>
+      <h2>A crew that shows up, every time</h2>
+      <p>We're a local, family-run outfit — no call centers, no subcontracted crews you've never met. Just the same faces on your property, visit after visit. Everyone is welcome here, and every yard gets the same careful attention.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><div class="num" id="stat-rating">—</div><div class="label">Average rating</div></div>
+      <div class="stat"><div class="num" id="stat-count">0</div><div class="label">Customer reviews</div></div>
+      <div class="stat"><div class="num">12</div><div class="label">Photos shared</div></div>
+      <div class="stat"><div class="num">🌈</div><div class="label">LGBTQ+ friendly</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="kicker">Reviews</span>
+      <h2>What the neighborhood says</h2>
+      <p>Leave a review below and it shows up here instantly — no waiting, no approval queue.</p>
+    </div>
+
+    <div class="reviews-top">
+      <div class="rating-summary-block">
+        <div class="rating-big" id="big-rating">—</div>
+        <div class="rating-side">
+          <div class="stars-lg" id="summary-stars">☆☆☆☆☆</div>
+          <div class="count" id="summary-count">No reviews yet</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="review-list">
+      <!-- reviews render here -->
+    </div>
+
+    <div class="review-form-wrap" id="review-form">
+      <h3>Write a review</h3>
+      <p>Tell others about your experience with MulBerry BladeZ.</p>
+      <form id="reviewForm">
+        <label style="display:block; margin-bottom:8px;">Your rating</label>
+        <div class="star-picker" id="starPicker">
+          <button type="button" data-val="1">★</button>
+          <button type="button" data-val="2">★</button>
+          <button type="button" data-val="3">★</button>
+          <button type="button" data-val="4">★</button>
+          <button type="button" data-val="5">★</button>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="reviewName">Your name</label>
+            <input type="text" id="reviewName" placeholder="Jamie R." required>
+          </div>
+          <div class="form-field">
+            <label for="reviewLocation">Neighborhood (optional)</label>
+            <input type="text" id="reviewLocation" placeholder="e.g. Mullins, SC">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field full">
+            <label for="reviewText">Your review</label>
+            <textarea id="reviewText" placeholder="How did it go?" required></textarea>
+          </div>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary">Post review</button>
+          <span class="toast" id="reviewToast">✅ Review posted — thank you!</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div>
+      <span class="kicker">Get in touch</span>
+      <h2>Ready for a sharper lawn?</h2>
+      <p>Call or tap below to get a quote — most estimates take under five minutes.</p>
+      <div class="contact-info">
+        <div class="row"><span class="icon">📞</span> <a href="tel:+19802984466">(980) 298-4466</a></div>
+        <div class="row"><span class="icon">🌈</span> LGBTQ+ friendly business</div>
+        <div class="row"><span class="icon">📍</span> Serving the local area & surrounding neighborhoods</div>
+      </div>
+      <div style="margin-top:28px;">
+        <a href="tel:+19802984466" class="btn btn-primary">Call (980) 298-4466</a>
+      </div>
+    </div>
+    <div class="map-card">
+      <h3>Hours</h3>
+      <div class="hours-row"><span>Monday</span><span>9 AM – 5 PM</span></div>
+      <div class="hours-row"><span>Tuesday</span><span>9 AM – 5 PM</span></div>
+      <div class="hours-row"><span>Wednesday</span><span>9 AM – 5 PM</span></div>
+      <div class="hours-row today"><span>Thursday</span><span>9 AM – 5 PM</span></div>
+      <div class="hours-row"><span>Friday</span><span>9 AM – 5 PM</span></div>
+      <div class="hours-row"><span>Saturday</span><span>9 AM – 2 PM</span></div>
+      <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 MulBerry BladeZ. Lawn care service. All rights reserved.
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'mulberryReviews';
+  const listEl = document.getElementById('review-list');
+  const starPicker = document.getElementById('starPicker');
+  const form = document.getElementById('reviewForm');
+  const toast = document.getElementById('reviewToast');
+  let selectedRating = 0;
+
+  function loadReviews(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }catch(e){ return []; }
+  }
+  function saveReviews(reviews){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews)); }catch(e){}
+  }
+
+  function starString(n){
+    return '★★★★★☆☆☆☆☆'.slice(5 - n, 10 - n);
+  }
+
+  function initials(name){
+    return name.trim().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
+  }
+
+  function timeAgo(ts){
+    const diff = Date.now() - ts;
+    const min = Math.floor(diff/60000);
+    if(min < 1) return 'just now';
+    if(min < 60) return min + 'm ago';
+    const hrs = Math.floor(min/60);
+    if(hrs < 24) return hrs + 'h ago';
+    const days = Math.floor(hrs/24);
+    if(days < 30) return days + 'd ago';
+    return new Date(ts).toLocaleDateString();
+  }
+
+  function render(){
+    const reviews = loadReviews();
+    listEl.innerHTML = '';
+
+    if(reviews.length === 0){
+      listEl.innerHTML = '<div class="empty-state">No reviews yet. Be the first to share your experience below.</div>';
+    } else {
+      reviews.slice().reverse().forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'review-card';
+        card.innerHTML = `
+          <div class="stars">${starString(r.rating)}</div>
+          <p class="body"></p>
+          <div class="review-foot">
+            <div class="avatar">${initials(r.name)}</div>
+            <div>
+              <div class="who"></div>
+              <div class="when">${timeAgo(r.ts)}${r.location ? ' · ' : ''}<span class="loc"></span></div>
+            </div>
+          </div>
+        `;
+        card.querySelector('.body').textContent = r.text;
+        card.querySelector('.who').textContent = r.name;
+        card.querySelector('.loc').textContent = r.location || '';
+        listEl.appendChild(card);
+      });
+    }
+
+    // update summary
+    const count = reviews.length;
+    const avg = count ? (reviews.reduce((s,r)=>s+r.rating,0)/count) : 0;
+    const avgRounded = count ? Math.round(avg*10)/10 : 0;
+
+    document.getElementById('hero-stars').textContent = count ? starString(Math.round(avg)) : '☆☆☆☆☆';
+    document.getElementById('hero-rating-summary').textContent = count
+      ? `${avgRounded} · ${count} review${count>1?'s':''}`
+      : 'No reviews yet — be the first';
+
+    document.getElementById('big-rating').textContent = count ? avgRounded.toFixed(1) : '—';
+    document.getElementById('summary-stars').textContent = count ? starString(Math.round(avg)) : '☆☆☆☆☆';
+    document.getElementById('summary-count').textContent = count ? `Based on ${count} review${count>1?'s':''}` : 'No reviews yet';
+
+    document.getElementById('stat-rating').textContent = count ? avgRounded.toFixed(1) : '—';
+    document.getElementById('stat-count').textContent = count;
+  }
+
+  starPicker.addEventListener('click', (e)=>{
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    selectedRating = parseInt(btn.dataset.val, 10);
+    [...starPicker.children].forEach(b=>{
+      b.classList.toggle('active', parseInt(b.dataset.val,10) <= selectedRating);
+    });
+  });
+
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('reviewName').value.trim();
+    const location = document.getElementById('reviewLocation').value.trim();
+    const text = document.getElementById('reviewText').value.trim();
+
+    if(!name || !text || selectedRating === 0){
+      toast.textContent = '⚠️ Please add a rating, name, and review.';
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 2600);
+      return;
+    }
+
+    const reviews = loadReviews();
+    reviews.push({ name, location, text, rating: selectedRating, ts: Date.now() });
+    saveReviews(reviews);
+    render();
+
+    form.reset();
+    selectedRating = 0;
+    [...starPicker.children].forEach(b=>b.classList.remove('active'));
+
+    toast.textContent = '✅ Review posted — thank you!';
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 2600);
+
+    document.getElementById('review-list').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
